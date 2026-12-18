@@ -71,7 +71,7 @@ O repositório é dividido em `frontend/` (interface web) e `backend/` (API e re
 2. Crie o arquivo `.env` na pasta `backend/` com as variáveis abaixo, usando valores próprios do seu ambiente local. Os dados de acesso ao banco devem coincidir com a configuração do MySQL no `docker-compose.yml`:
 
    ```env
-   DB_NAME=agendamento_salas
+   DB_NAME=db_scheduling
    DB_USER=seu_usuario_local
    DB_PASSWORD=sua_senha_local
    DB_HOST=localhost
@@ -86,7 +86,7 @@ O repositório é dividido em `frontend/` (interface web) e `backend/` (API e re
 3. Crie o arquivo `.env` na pasta `frontend/` apontando para a API local:
 
    ```env
-   NEXT_PUBLIC_API_URL=http://localhost:3001
+   NEXT_PUBLIC_API_URL_V1=http://localhost:3001
    ```
 
 4. Suba o banco de dados MySQL a partir da raiz do projeto:

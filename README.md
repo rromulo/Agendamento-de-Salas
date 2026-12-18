@@ -1,145 +1,124 @@
-Agendamento de Salas
- 
-O sistema é uma plataforma de agendamento de salas, com dois perfis de usuário:
+# Agendamento de Salas
 
-- **Admin**
-- **Cliente**
+Aplicação full stack para agendamento de salas, desenvolvida como desafio técnico em um processo seletivo para uma empresa. O sistema permite que clientes solicitem reservas e acompanhem seu andamento, enquanto administradores gerenciam salas, clientes, permissões e registros de atividade.
 
----
+## Contexto e objetivo
 
-## 🚀 Funcionalidades
+Este projeto foi criado para demonstrar, na prática, a construção de uma aplicação completa: interface web, API, autenticação, banco de dados relacional e regras de acesso por perfil. O objetivo é organizar o fluxo de reserva de salas de forma clara para quem solicita e para quem administra, deixando visível em que etapa cada reserva está.
 
-- **Autenticação**
-  - Login para ambos os perfis.
-  - Registro disponível para clientes.
+## Perfis de usuário
 
-- **CRUD de Salas**
-  - Administradores podem criar salas.
+- **Admin:** gerencia salas, visualiza clientes, altera permissões e consulta os logs de todos os clientes.
+- **Cliente:** cadastra-se, faz login, solicita reservas, acompanha e cancela suas reservas e consulta apenas os próprios logs.
 
-- **Agendamentos**
-  - Clientes podem agendar, visualizar e cancelar suas reservas.
-  - Reservas passam por um fluxo de status: **PENDENTE, CONFIRMADO, RECUSADO**.
+## Funcionalidades
 
-- **Logs**
-  - Admins podem visualizar logs de todos os clientes.
-  - Clientes veem apenas os próprios logs.
+- **Autenticação:** login para os perfis Admin e Cliente, com registro disponível para clientes.
+- **Salas:** gerenciamento (CRUD) de salas pelo administrador, incluindo a criação de novas salas.
+- **Agendamentos:** clientes podem agendar, visualizar e cancelar suas reservas.
+- **Status das reservas:** cada reserva segue o fluxo `PENDENTE`, `CONFIRMADO` ou `RECUSADO`, para que o cliente saiba se o pedido ainda aguarda análise ou já foi aceito ou recusado.
+- **Logs:** administradores visualizam os logs de todos os clientes; clientes veem apenas os próprios logs.
+- **Gerenciamento de clientes:** administradores podem visualizar a lista de clientes e alterar suas permissões.
+- **Consulta de CEP:** integração com API de CEP no registro e no perfil do cliente para preencher o endereço automaticamente a partir do CEP informado.
 
-- **Gerenciamento de Clientes**
-  - Administradores podem visualizar a lista de clientes e alterar permissões.
+## Decisões pensando em quem usa
 
-- **API de CEP**
-  - Usada no registro e no perfil do cliente para preencher o endereço automaticamente.
+- **Separação de perfis:** Admin e Cliente acessam apenas as áreas e ações correspondentes ao seu papel, reduzindo confusão e exposição indevida de funções administrativas.
+- **Status sempre visível:** mostrar `PENDENTE`, `CONFIRMADO` ou `RECUSADO` evita que o cliente fique em dúvida sobre o aceite da reserva.
+- **CEP automático:** preencher o endereço a partir do CEP reduz digitação e erros no cadastro e no perfil.
+- **Logs por permissão:** restringir os logs do cliente aos próprios registros protege a privacidade, enquanto o admin mantém a visão completa para acompanhamento.
 
----
+## Arquitetura e stack
 
-## 🛠️ Stacks Utilizadas
-
-### Backend
-- [Node.js](https://nodejs.org/) – Ambiente de execução JavaScript.  
-- [TypeScript](https://www.typescriptlang.org/) – Tipagem estática.  
-- [Express](https://expressjs.com/) – Framework web para API REST.  
-- [Sequelize](https://sequelize.org/) – ORM para banco de dados.  
-- [MySQL](https://www.mysql.com/) – Banco de dados relacional.  
-- [JWT](https://jwt.io/) – Autenticação e autorização.  
-- [Docker](https://www.docker.com/) + Docker Compose – Orquestração de containers.  
+O repositório é dividido em `frontend/` (interface web) e `backend/` (API e regras de negócio), com o MySQL executado via Docker Compose a partir da raiz do projeto.
 
 ### Frontend
-- [Next.js](https://nextjs.org/) – Framework React.  
-- [TypeScript](https://www.typescriptlang.org/).  
-- [Tailwind CSS](https://tailwindcss.com/) – Estilização.  
-- [Axios](https://axios-http.com/) – Cliente HTTP.  
-- [js-cookie](https://github.com/js-cookie/js-cookie) – Gerenciamento de cookies.  
-- [react-toastify](https://fkhadra.github.io/react-toastify/introduction) – Notificações.  
 
----
+- [Next.js](https://nextjs.org/) — framework React
+- [TypeScript](https://www.typescriptlang.org/) — tipagem estática
+- [Tailwind CSS](https://tailwindcss.com/) — estilização
+- [Axios](https://axios-http.com/) — requisições HTTP para a API
+- [js-cookie](https://github.com/js-cookie/js-cookie) — manipulação de cookies no navegador
+- [react-toastify](https://github.com/fkhadra/react-toastify) — notificações na interface
 
-## ⚙️ Como Rodar o Projeto
+### Backend
 
-### ✅ Pré-requisitos
-- [Node.js](https://nodejs.org/) v18.x ou superior  
-- [npm](https://www.npmjs.com/)  
-- [Docker](https://www.docker.com/) e [Docker Compose](https://docs.docker.com/compose/)  
+- [Node.js](https://nodejs.org/) — ambiente de execução JavaScript
+- [TypeScript](https://www.typescriptlang.org/) — tipagem estática
+- [Express](https://expressjs.com/) — framework web para a API REST
+- [Sequelize](https://sequelize.org/) — ORM para o banco de dados
+- [MySQL](https://www.mysql.com/) — banco de dados relacional
+- [JWT](https://jwt.io/) — autenticação e autorização
+- [Docker](https://www.docker.com/) e Docker Compose — container do banco de dados
 
----
+## Como rodar localmente
 
-### 1. Clonar o Repositório
-```bash
-git clone git@github.com:rromulo/Agendamento-de-Salas.git
-cd Agendamento-de-Salas
-```
+### Pré-requisitos
 
-Configurar Variáveis de Ambiente
+- Node.js 18 ou superior
+- npm
+- Docker e Docker Compose
 
-### 2. Crie um arquivo .env no backend do projeto com as seguintes variáveis:
-```bash
-# Banco de Dados
-DB_NAME=db_scheduling
-DB_USER=root
-DB_PASSWORD=root
-DB_HOST=localhost
-DB_PORT=3306
-DB_DIALECT=mysql
+### Passo a passo
 
-# Aplicação
-PORT=3001
-JWT_SECRET=sua_chave_secreta_aqui
-```
-### 3. Suba o banco de dados com Docker
+1. Clone o repositório e entre na pasta do projeto:
 
-Na pasta raiz do projeto, execute:
+   ```bash
+   git clone https://github.com/rromulo/Agendamento-de-Salas.git
+   cd Agendamento-de-Salas
+   ```
 
-```bash
-docker-compose up -d
-```
-Isso irá subir um container MySQL com os seguintes dados:
+2. Crie o arquivo `.env` na pasta `backend/` com as variáveis abaixo, usando valores próprios do seu ambiente local. Os dados de acesso ao banco devem coincidir com a configuração do MySQL no `docker-compose.yml`:
 
-| Configuração | Valor       |
-| ------------ | ----------- |
-| Host         | `localhost` |
-| Porta        | `3306`      |
-| Database     | `db_scheduling`   |
-| Usuário      | `root`     |
-| Senha        | `root`     |
+   ```env
+   DB_NAME=agendamento_salas
+   DB_USER=seu_usuario_local
+   DB_PASSWORD=sua_senha_local
+   DB_HOST=localhost
+   DB_PORT=3306
+   DB_DIALECT=mysql
+   PORT=3001
+   JWT_SECRET=gere_um_segredo_local_e_nao_compartilhe
+   ```
 
+   > Use apenas placeholders como os acima ao compartilhar exemplos. Nunca versione senhas ou segredos reais, e não reutilize credenciais de desenvolvimento local fora da sua máquina.
 
-### 3. Instale as dependências
+3. Crie o arquivo `.env` na pasta `frontend/` apontando para a API local:
 
-```bash
-# Backend
-cd backend
-npm install
+   ```env
+   NEXT_PUBLIC_API_URL=http://localhost:3001
+   ```
 
-# Frontend
-cd ../frontend
-npm install
-```
+4. Suba o banco de dados MySQL a partir da raiz do projeto:
 
----
-#### 4. Frontend - crie o arquivo `.env` na pasta `frontend`:
+   ```bash
+   docker compose up -d
+   ```
 
-```env
-NEXT_PUBLIC_API_URL_V1=http://localhost:3001
-```
+5. Instale as dependências do backend e do frontend:
 
----
+   ```bash
+   cd backend && npm install
+   cd ../frontend && npm install
+   cd ..
+   ```
 
-### 5. Crie um admin manualmente
+6. Crie manualmente, diretamente no banco de dados, um usuário com perfil de administrador para o primeiro acesso administrativo. Defina uma senha própria para esse usuário e use-a apenas no seu ambiente local de desenvolvimento.
 
-Você pode criar diretamente via banco.
+7. Inicie o backend (em um terminal):
 
----
+   ```bash
+   cd backend
+   npm run dev
+   ```
 
-### 6. Inicie os servidores
+   A API fica disponível em `http://localhost:3001`.
 
-```bash
-# No backend
-cd backend
-npm run dev
+8. Inicie o frontend (em outro terminal):
 
-# Em outro terminal, no frontend
-cd frontend
-npm run dev
-```
+   ```bash
+   cd frontend
+   npm run dev
+   ```
 
-- Frontend: [http://localhost:3000](http://localhost:3000)
-- Backend: [http://localhost:3001](http://localhost:3001)
+9. Acesse a aplicação em `http://localhost:3000` e faça login com o administrador criado no passo 6, ou registre-se como cliente.
